@@ -1,0 +1,5 @@
+git checkout -b feature/update-home
+# edit files
+git add .
+git commit -m "Update hero, add buttons"
+git push -u origin feature/update-home
