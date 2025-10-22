@@ -1,0 +1,71 @@
+.next
+node_modules
+.env.local
+
+/** @type {import('next').NextConfig} */
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }
+];
+export default { async headers() { return [{ source: "/(.*)", headers: securityHeaders }]; } };
+
+{
+  "name": "chronicles-of-the-arcane",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.2.4",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "lucide-react": "0.453.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.38",
+    "tailwindcss": "3.4.3"
+  }
+}
+module.exports = { plugins: { tailwindcss: {}, autoprefixer: {} } };
+# Chronicles of the Arcane — Vercel Ready
+
+Includes:
+- Next.js 14 (App Router) + Tailwind
+- Local images in /public (book1.jpg, book2.jpg)
+- Minimal API at /app/api/subscribe (always returns JSON)
+- SEO files: /public/robots.txt and /public/sitemap.xml
+- vercel.json: redirect www → apex
+
+## Run
+npm i
+npm run dev
+
+## Deploy
+Push to GitHub → Import to Vercel.
+Add domain aurorapathmedia.co.uk (and www if desired).
+
+/** @type {import('tailwindcss').Config} */
+module.exports = { content: ["./app/**/*.{js,jsx,ts,tsx}"], theme: { extend: {} }, plugins: [] };
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aurorapathmedia.co.uk"
+        }
+      ],
+      "destination": "https://aurorapathmedia.co.uk/$1",
+      "permanent": true
+    }
+  ]
+}
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
